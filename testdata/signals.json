@@ -1,0 +1,442 @@
+[
+  {
+    "id": "hard-001",
+    "content": "I'll ship the payments API by March 15",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-002",
+    "content": "We'll have the TRD done by end of sprint",
+    "author": "sarah",
+    "source": "slack",
+    "channel": "#design",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-003",
+    "content": "ETA for the auth fix is Thursday",
+    "author": "james",
+    "source": "slack",
+    "channel": "#oncall",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-004",
+    "content": "Deploying the hotfix tonight at 9pm",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#deploys",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-005",
+    "content": "I'll get you a PR by EOD",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-006",
+    "content": "We will deliver the design spec by Wednesday morning",
+    "author": "sarah",
+    "source": "slack",
+    "channel": "#design",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-007",
+    "content": "I'm going to ship the v2 auth module by end of Q1",
+    "author": "alex",
+    "source": "transcript",
+    "channel": "standup",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-008",
+    "content": "We'll have the staging environment ready by 3pm today",
+    "author": "ops",
+    "source": "slack",
+    "channel": "#infra",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-009",
+    "content": "I will have the migration script reviewed by tomorrow",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "hard-010",
+    "content": "Releasing v3.2 this Friday — changelog is ready",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#releases",
+    "category": "hard_commitment"
+  },
+  {
+    "id": "soft-001",
+    "content": "We're aiming for end of sprint",
+    "author": "sarah",
+    "source": "slack",
+    "channel": "#design",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-002",
+    "content": "I'm hoping to wrap this up by Friday",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-003",
+    "content": "We should be able to ship next week",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-004",
+    "content": "We're targeting a Q2 release for this feature",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#product",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-005",
+    "content": "I'm planning to finish the migration by end of month",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-006",
+    "content": "We're expecting to have a demo-ready build by the end of next week",
+    "author": "alex",
+    "source": "transcript",
+    "channel": "planning",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-007",
+    "content": "Intending to open the PR for review this sprint",
+    "author": "james",
+    "source": "jira",
+    "channel": "ENG-1234",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "soft-008",
+    "content": "We're shooting for a Thursday release, barring surprises",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#releases",
+    "category": "soft_commitment"
+  },
+  {
+    "id": "dep-001",
+    "content": "We're blocked on the auth team",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "dependency"
+  },
+  {
+    "id": "dep-002",
+    "content": "This is waiting on design approval",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "dependency"
+  },
+  {
+    "id": "dep-003",
+    "content": "The mobile launch depends on the API changes from platform",
+    "author": "mobile-lead",
+    "source": "slack",
+    "channel": "#mobile",
+    "category": "dependency"
+  },
+  {
+    "id": "dep-004",
+    "content": "We can't ship until the security review is done",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#security",
+    "category": "dependency"
+  },
+  {
+    "id": "dep-005",
+    "content": "Waiting for the legal team to approve the data retention policy",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#legal",
+    "category": "dependency"
+  },
+  {
+    "id": "dl-001",
+    "content": "Actually, we pushed the launch to March 22",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#releases",
+    "category": "deadline_change"
+  },
+  {
+    "id": "dl-002",
+    "content": "Had to move the deadline to next sprint",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#product",
+    "category": "deadline_change"
+  },
+  {
+    "id": "dl-003",
+    "content": "The release slipped to Q3 unfortunately",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#releases",
+    "category": "deadline_change"
+  },
+  {
+    "id": "dl-004",
+    "content": "New ETA for payments v2 is April 5th",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "deadline_change"
+  },
+  {
+    "id": "dl-005",
+    "content": "We're delaying the migration to next month due to infra work",
+    "author": "ops",
+    "source": "slack",
+    "channel": "#infra",
+    "category": "deadline_change"
+  },
+  {
+    "id": "rej-sarcasm-001",
+    "content": "Sure, I'll just rewrite the entire codebase by tomorrow 🙄",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_sarcasm"
+  },
+  {
+    "id": "rej-sarcasm-002",
+    "content": "Yeah right, like we'll ship this in a day",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_sarcasm"
+  },
+  {
+    "id": "rej-sarcasm-003",
+    "content": "Oh yeah I'll definitely migrate the entire database by EOD 🙄",
+    "author": "dba",
+    "source": "slack",
+    "channel": "#database",
+    "category": "rejection_sarcasm"
+  },
+  {
+    "id": "rej-sarcasm-004",
+    "content": "Sure I'll just fix all 200 tickets before the sprint ends 🙄",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_sarcasm"
+  },
+  {
+    "id": "rej-sarcasm-005",
+    "content": "Sure, I'll just rebuild the entire payment system by Friday",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#payments",
+    "category": "rejection_sarcasm"
+  },
+  {
+    "id": "rej-hedge-001",
+    "content": "I'll try to get to it if I have time",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_hedging"
+  },
+  {
+    "id": "rej-hedge-002",
+    "content": "Maybe I can look at it sometime next week",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_hedging"
+  },
+  {
+    "id": "rej-hedge-003",
+    "content": "I might get to it eventually when things calm down",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_hedging"
+  },
+  {
+    "id": "rej-hedge-004",
+    "content": "I possibly could look into that at some point",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_hedging"
+  },
+  {
+    "id": "rej-hedge-005",
+    "content": "I'll try and get bandwidth for that someday",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_hedging"
+  },
+  {
+    "id": "rej-question-001",
+    "content": "Can we get this done by Friday?",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#product",
+    "category": "rejection_question"
+  },
+  {
+    "id": "rej-question-002",
+    "content": "Could you review the PR today?",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_question"
+  },
+  {
+    "id": "rej-question-003",
+    "content": "Would you be able to finish the auth module this week?",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#product",
+    "category": "rejection_question"
+  },
+  {
+    "id": "rej-question-004",
+    "content": "Will someone fix the production bug by EOD?",
+    "author": "cto",
+    "source": "slack",
+    "channel": "#incidents",
+    "category": "rejection_question"
+  },
+  {
+    "id": "rej-question-005",
+    "content": "Can you deploy the hotfix before the 3pm meeting?",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#deploys",
+    "category": "rejection_question"
+  },
+  {
+    "id": "rej-past-001",
+    "content": "I shipped that fix yesterday",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_past_tense"
+  },
+  {
+    "id": "rej-past-002",
+    "content": "We deployed the update last night",
+    "author": "ops",
+    "source": "slack",
+    "channel": "#deploys",
+    "category": "rejection_past_tense"
+  },
+  {
+    "id": "rej-past-003",
+    "content": "The migration was completed last week",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_past_tense"
+  },
+  {
+    "id": "rej-past-004",
+    "content": "I just merged the auth PR — it's live",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#deploys",
+    "category": "rejection_past_tense"
+  },
+  {
+    "id": "rej-cond-001",
+    "content": "If the API is stable, we could launch next week",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#releases",
+    "category": "rejection_conditional"
+  },
+  {
+    "id": "rej-cond-002",
+    "content": "Assuming design approves, we'll ship Q2",
+    "author": "pm",
+    "source": "slack",
+    "channel": "#product",
+    "category": "rejection_conditional"
+  },
+  {
+    "id": "rej-cond-003",
+    "content": "Once the auth module is done, we can deploy",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_conditional"
+  },
+  {
+    "id": "rej-cond-004",
+    "content": "Depending on the code review outcome, we might ship this sprint",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_conditional"
+  },
+  {
+    "id": "rej-vague-001",
+    "content": "We should probably look at the caching layer",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#eng",
+    "category": "rejection_vague"
+  },
+  {
+    "id": "rej-vague-002",
+    "content": "It would be good to clean up that tech debt",
+    "author": "james",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_vague"
+  },
+  {
+    "id": "rej-vague-003",
+    "content": "We might want to revisit the architecture at some point",
+    "author": "sarah",
+    "source": "slack",
+    "channel": "#design",
+    "category": "rejection_vague"
+  },
+  {
+    "id": "rej-vague-004",
+    "content": "Someone should look into optimizing those database queries eventually",
+    "author": "alex",
+    "source": "slack",
+    "channel": "#backend",
+    "category": "rejection_vague"
+  }
+]

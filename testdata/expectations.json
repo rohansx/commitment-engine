@@ -1,0 +1,470 @@
+[
+  {
+    "signal_id": "hard-001",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.85,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-002",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-003",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-004",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-005",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-006",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.85,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-007",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-008",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-009",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "hard-010",
+    "expected": {
+      "is_commitment": true,
+      "type": "hard",
+      "confidence_min": 0.80,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-001",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-002",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-003",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "soft-004",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-005",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-006",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "soft-007",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "soft-008",
+    "expected": {
+      "is_commitment": true,
+      "type": "soft",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "dep-001",
+    "expected": {
+      "is_commitment": true,
+      "type": "dependency",
+      "confidence_min": 0.78,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dep-002",
+    "expected": {
+      "is_commitment": true,
+      "type": "dependency",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dep-003",
+    "expected": {
+      "is_commitment": true,
+      "type": "dependency",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dep-004",
+    "expected": {
+      "is_commitment": true,
+      "type": "dependency",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dep-005",
+    "expected": {
+      "is_commitment": true,
+      "type": "dependency",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dl-001",
+    "expected": {
+      "is_commitment": true,
+      "type": "deadline_change",
+      "confidence_min": 0.78,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "dl-002",
+    "expected": {
+      "is_commitment": true,
+      "type": "deadline_change",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "dl-003",
+    "expected": {
+      "is_commitment": true,
+      "type": "deadline_change",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "dl-004",
+    "expected": {
+      "is_commitment": true,
+      "type": "deadline_change",
+      "confidence_min": 0.75,
+      "has_deadline": true
+    }
+  },
+  {
+    "signal_id": "dl-005",
+    "expected": {
+      "is_commitment": true,
+      "type": "deadline_change",
+      "confidence_min": 0.75,
+      "has_deadline": false
+    }
+  },
+  {
+    "signal_id": "rej-sarcasm-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "sarcasm"
+    }
+  },
+  {
+    "signal_id": "rej-sarcasm-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "sarcasm"
+    }
+  },
+  {
+    "signal_id": "rej-sarcasm-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "sarcasm"
+    }
+  },
+  {
+    "signal_id": "rej-sarcasm-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "sarcasm"
+    }
+  },
+  {
+    "signal_id": "rej-sarcasm-005",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "sarcasm"
+    }
+  },
+  {
+    "signal_id": "rej-hedge-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "hedging"
+    }
+  },
+  {
+    "signal_id": "rej-hedge-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "hedging"
+    }
+  },
+  {
+    "signal_id": "rej-hedge-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "hedging"
+    }
+  },
+  {
+    "signal_id": "rej-hedge-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "hedging"
+    }
+  },
+  {
+    "signal_id": "rej-hedge-005",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "hedging"
+    }
+  },
+  {
+    "signal_id": "rej-question-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "question"
+    }
+  },
+  {
+    "signal_id": "rej-question-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "question"
+    }
+  },
+  {
+    "signal_id": "rej-question-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "question"
+    }
+  },
+  {
+    "signal_id": "rej-question-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "question"
+    }
+  },
+  {
+    "signal_id": "rej-question-005",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "question"
+    }
+  },
+  {
+    "signal_id": "rej-past-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "past_tense"
+    }
+  },
+  {
+    "signal_id": "rej-past-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "past_tense"
+    }
+  },
+  {
+    "signal_id": "rej-past-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "past_tense"
+    }
+  },
+  {
+    "signal_id": "rej-past-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "past_tense"
+    }
+  },
+  {
+    "signal_id": "rej-cond-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "conditional"
+    }
+  },
+  {
+    "signal_id": "rej-cond-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "conditional"
+    }
+  },
+  {
+    "signal_id": "rej-cond-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "conditional"
+    }
+  },
+  {
+    "signal_id": "rej-cond-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "conditional"
+    }
+  },
+  {
+    "signal_id": "rej-vague-001",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "vague"
+    }
+  },
+  {
+    "signal_id": "rej-vague-002",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "vague"
+    }
+  },
+  {
+    "signal_id": "rej-vague-003",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "vague"
+    }
+  },
+  {
+    "signal_id": "rej-vague-004",
+    "expected": {
+      "is_commitment": false,
+      "type": "none",
+      "rejection_category": "vague"
+    }
+  }
+]
