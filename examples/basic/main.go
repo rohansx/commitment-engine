@@ -12,14 +12,14 @@ import (
 	"os"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
-	"github.com/cosassistant/commitment-engine/citation"
-	"github.com/cosassistant/commitment-engine/classifier"
-	"github.com/cosassistant/commitment-engine/framer"
-	"github.com/cosassistant/commitment-engine/linker"
-	"github.com/cosassistant/commitment-engine/llm"
-	"github.com/cosassistant/commitment-engine/scorer"
-	"github.com/cosassistant/commitment-engine/timing"
+	commitment "github.com/rohansx/commitment-engine"
+	"github.com/rohansx/commitment-engine/citation"
+	"github.com/rohansx/commitment-engine/classifier"
+	"github.com/rohansx/commitment-engine/framer"
+	"github.com/rohansx/commitment-engine/linker"
+	"github.com/rohansx/commitment-engine/llm"
+	"github.com/rohansx/commitment-engine/scorer"
+	"github.com/rohansx/commitment-engine/timing"
 )
 
 func main() {

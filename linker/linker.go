@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 	"github.com/google/uuid"
 )
 

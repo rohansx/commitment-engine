@@ -1,4 +1,4 @@
-module github.com/cosassistant/commitment-engine
+module github.com/rohansx/commitment-engine
 
 go 1.23.0
 

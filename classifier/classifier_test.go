@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	commitment "github.com/cosassistant/commitment-engine"
-	"github.com/cosassistant/commitment-engine/classifier"
-	"github.com/cosassistant/commitment-engine/llm"
+	commitment "github.com/rohansx/commitment-engine"
+	"github.com/rohansx/commitment-engine/classifier"
+	"github.com/rohansx/commitment-engine/llm"
 )
 
 // hardResult is a pre-built ClassificationResult for hard commitments.

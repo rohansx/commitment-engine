@@ -6,7 +6,7 @@
 package timing
 
 import (
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Timer decides when to surface information about a commitment.

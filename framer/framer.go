@@ -8,7 +8,7 @@ package framer
 import (
 	"context"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Framer drafts intervention nudges for at-risk commitments.

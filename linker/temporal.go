@@ -3,7 +3,7 @@ package linker
 import (
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // TimeRange defines a window for evidence matching.

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/cosassistant/commitment-engine/llm"
+	"github.com/rohansx/commitment-engine/llm"
 )
 
 // verificationSystemPrompt is used for the follow-up pass on mid-confidence

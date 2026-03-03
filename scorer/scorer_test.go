@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
-	"github.com/cosassistant/commitment-engine/scorer"
+	commitment "github.com/rohansx/commitment-engine"
+	"github.com/rohansx/commitment-engine/scorer"
 )
 
 func deadline(daysFromNow int) *time.Time {

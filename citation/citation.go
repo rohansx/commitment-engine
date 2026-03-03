@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Compiler compiles citations from claims and evidence.

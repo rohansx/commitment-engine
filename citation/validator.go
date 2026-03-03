@@ -3,7 +3,7 @@ package citation
 import (
 	"log"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Validate enforces the iron rule: every claim in output must have at least

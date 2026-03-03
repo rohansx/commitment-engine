@@ -5,8 +5,8 @@ import (
 	"math"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
-	"github.com/cosassistant/commitment-engine/linker"
+	commitment "github.com/rohansx/commitment-engine"
+	"github.com/rohansx/commitment-engine/linker"
 )
 
 // dimensionResult holds the output of a single scoring dimension.

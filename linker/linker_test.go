@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
-	"github.com/cosassistant/commitment-engine/linker"
+	commitment "github.com/rohansx/commitment-engine"
+	"github.com/rohansx/commitment-engine/linker"
 )
 
 func makeCommitment(id, owner, statement string) *commitment.Commitment {

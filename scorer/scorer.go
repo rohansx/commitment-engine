@@ -7,7 +7,7 @@ import (
 	"math"
 	"time"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Scorer computes a RiskAssessment for a commitment given its evidence.

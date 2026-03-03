@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/cosassistant/commitment-engine/llm"
+	"github.com/rohansx/commitment-engine/llm"
 	"github.com/google/uuid"
 
-	commitment "github.com/cosassistant/commitment-engine"
+	commitment "github.com/rohansx/commitment-engine"
 )
 
 // Config configures the classifier.
