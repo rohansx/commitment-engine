@@ -30,14 +30,26 @@ func makeTiming(urgency, surfaceIn string) commitment.TimingDecision {
 	}
 }
 
+func makeNC(relationship string, priorNudges int) commitment.NudgeContext {
+	return commitment.NudgeContext{
+		Sender:       "priya",
+		Relationship: relationship,
+		Channel:      "slack_dm",
+		PriorNudges:  priorNudges,
+	}
+}
+
+// --- Existing tone tests (updated with NudgeContext param) ---
+
 func TestFramer_CheckIn_AtRisk(t *testing.T) {
 	f := framer.New()
 	deadline := time.Now().Add(7 * 24 * time.Hour)
 	c := makeCommitment("c-001", "alex", commitment.CommitmentHard, &deadline)
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -56,7 +68,7 @@ func TestFramer_CheckIn_AtRisk(t *testing.T) {
 		t.Error("expected non-empty draft")
 	}
 	if !strings.Contains(n.Draft, "alex") {
-		t.Errorf("expected draft to contain owner %q, got %q", "alex", n.Draft)
+		t.Errorf("expected draft to contain owner, got %q", n.Draft)
 	}
 	if !strings.Contains(n.Draft, "ship the payments API") {
 		t.Errorf("expected draft to contain statement, got %q", n.Draft)
@@ -65,12 +77,13 @@ func TestFramer_CheckIn_AtRisk(t *testing.T) {
 
 func TestFramer_Direct_Overdue(t *testing.T) {
 	f := framer.New()
-	deadline := time.Now().Add(-2 * 24 * time.Hour) // past deadline
+	deadline := time.Now().Add(-2 * 24 * time.Hour)
 	c := makeCommitment("c-002", "sarah", commitment.CommitmentHard, &deadline)
 	risk := commitment.RiskAssessment{Score: 70, Level: "overdue"}
 	td := makeTiming("this_week", "this_week")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -91,9 +104,10 @@ func TestFramer_Direct_Critical(t *testing.T) {
 	f := framer.New()
 	c := makeCommitment("c-003", "james", commitment.CommitmentHard, nil)
 	risk := commitment.RiskAssessment{Score: 85, Level: "critical"}
-	td := makeTiming("this_week", "this_week") // not immediate
+	td := makeTiming("this_week", "this_week")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -109,8 +123,9 @@ func TestFramer_Escalation_ImmediateUrgency(t *testing.T) {
 	c.Stakeholders = []string{"pm", "cto"}
 	risk := commitment.RiskAssessment{Score: 90, Level: "critical"}
 	td := makeTiming("immediate", "now")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -129,8 +144,9 @@ func TestFramer_DependencyAlert(t *testing.T) {
 	c := makeCommitment("c-005", "james", commitment.CommitmentDependency, nil)
 	risk := commitment.RiskAssessment{Score: 50, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -158,8 +174,9 @@ func TestFramer_CitationFromEvidence(t *testing.T) {
 	}
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -182,19 +199,17 @@ func TestFramer_CitationFromEvidence(t *testing.T) {
 func TestFramer_NoCitations_WhenNoEvidence(t *testing.T) {
 	f := framer.New()
 	c := makeCommitment("c-007", "alex", commitment.CommitmentHard, nil)
-	// No evidence, no risk citations.
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
 	}
-	// Citations may be nil or empty — both are acceptable.
-	n := nudges[0]
-	if len(n.Citations) != 0 {
-		t.Errorf("expected no citations with no evidence, got %v", n.Citations)
+	if len(nudges[0].Citations) != 0 {
+		t.Errorf("expected no citations with no evidence, got %v", nudges[0].Citations)
 	}
 }
 
@@ -203,18 +218,15 @@ func TestFramer_NoOwner_Fallback(t *testing.T) {
 	c := makeCommitment("c-008", "", commitment.CommitmentHard, nil)
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
 	}
-	n := nudges[0]
-	if n.Draft == "" {
-		t.Error("expected non-empty draft even when owner is empty")
-	}
-	if !strings.Contains(n.Draft, "team") {
-		t.Errorf("expected fallback to 'team' when owner is empty, got %q", n.Draft)
+	if !strings.Contains(nudges[0].Draft, "team") {
+		t.Errorf("expected fallback to 'team' when owner is empty, got %q", nudges[0].Draft)
 	}
 }
 
@@ -224,8 +236,9 @@ func TestFramer_DeadlineIncludedInDraft(t *testing.T) {
 	c := makeCommitment("c-009", "alex", commitment.CommitmentHard, &deadline)
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	if len(nudges) != 1 {
 		t.Fatalf("expected 1 nudge, got %d", len(nudges))
@@ -240,8 +253,9 @@ func TestFramer_NudgeFieldsPopulated(t *testing.T) {
 	c := makeCommitment("c-010", "alex", commitment.CommitmentHard, nil)
 	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
 	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 0)
 
-	nudges := f.Frame(ctx, c, risk, td)
+	nudges := f.Frame(ctx, c, risk, td, nc)
 
 	n := nudges[0]
 	if n.ID == "" {
@@ -255,5 +269,91 @@ func TestFramer_NudgeFieldsPopulated(t *testing.T) {
 	}
 	if n.CreatedAt.IsZero() {
 		t.Error("expected non-zero CreatedAt")
+	}
+}
+
+// --- New relationship-aware tone tests ---
+
+func TestFramer_Escalation_PriorNudges(t *testing.T) {
+	// 2+ prior nudges → escalation regardless of risk level.
+	f := framer.New()
+	c := makeCommitment("c-011", "alex", commitment.CommitmentHard, nil)
+	c.Stakeholders = []string{"cto"}
+	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
+	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 2)
+
+	nudges := f.Frame(ctx, c, risk, td, nc)
+
+	if nudges[0].Tone != "escalation" {
+		t.Errorf("expected tone=escalation for 2+ prior nudges, got %q", nudges[0].Tone)
+	}
+}
+
+func TestFramer_Direct_ManagerSecondNudge(t *testing.T) {
+	// Manager relationship + 1 prior nudge → direct (upgrade from check_in).
+	f := framer.New()
+	c := makeCommitment("c-012", "alex", commitment.CommitmentHard, nil)
+	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
+	td := makeTiming("today", "today_brief")
+	nc := makeNC("manager", 1)
+
+	nudges := f.Frame(ctx, c, risk, td, nc)
+
+	if nudges[0].Tone != "direct" {
+		t.Errorf("expected tone=direct for manager + 1 prior nudge, got %q", nudges[0].Tone)
+	}
+}
+
+func TestFramer_CheckIn_PeerSecondNudge(t *testing.T) {
+	// Peer + 1 prior nudge → still gentle check_in (not escalated yet).
+	f := framer.New()
+	c := makeCommitment("c-013", "alex", commitment.CommitmentHard, nil)
+	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
+	td := makeTiming("today", "today_brief")
+	nc := makeNC("peer", 1)
+
+	nudges := f.Frame(ctx, c, risk, td, nc)
+
+	if nudges[0].Tone != "check_in" {
+		t.Errorf("expected tone=check_in for peer + 1 prior nudge, got %q", nudges[0].Tone)
+	}
+}
+
+func TestFramer_Update_Broadcast(t *testing.T) {
+	// Broadcast relationship → neutral status update.
+	f := framer.New()
+	c := makeCommitment("c-014", "alex", commitment.CommitmentHard, nil)
+	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
+	td := makeTiming("today", "today_brief")
+	nc := makeNC("broadcast", 0)
+
+	nudges := f.Frame(ctx, c, risk, td, nc)
+
+	if nudges[0].Tone != "update" {
+		t.Errorf("expected tone=update for broadcast, got %q", nudges[0].Tone)
+	}
+	if !strings.Contains(nudges[0].Draft, "Team") {
+		t.Errorf("expected broadcast draft to start with 'Team', got %q", nudges[0].Draft)
+	}
+}
+
+func TestFramer_Channel_UsedFromNudgeContext(t *testing.T) {
+	// Channel from NudgeContext should be reflected in the nudge.
+	f := framer.New()
+	c := makeCommitment("c-015", "alex", commitment.CommitmentHard, nil)
+	risk := commitment.RiskAssessment{Score: 45, Level: "at_risk"}
+	td := makeTiming("today", "today_brief")
+	nc := commitment.NudgeContext{
+		Sender:       "priya",
+		Relationship: "peer",
+		Channel:      "slack_channel",
+		PriorNudges:  0,
+	}
+
+	nudges := f.Frame(ctx, c, risk, td, nc)
+
+	if nudges[0].Channel != "slack_channel" {
+		t.Errorf("expected Channel=slack_channel from NudgeContext, got %q", nudges[0].Channel)
 	}
 }

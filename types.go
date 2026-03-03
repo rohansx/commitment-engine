@@ -114,6 +114,31 @@ type Commitment struct {
 	Reasoning    string         `json:"reasoning"`     // Why classified as commitment
 }
 
+// TeamMember describes a person in the commitment-tracking pod.
+// Populate Batch.TeamMembers so the engine can resolve owner names to
+// platform IDs and derive nudge tone from the relationship field.
+type TeamMember struct {
+	Name         string `json:"name"`
+	Email        string `json:"email,omitempty"`
+	SlackUserID  string `json:"slack_user_id,omitempty"`
+	JiraUserID   string `json:"jira_user_id,omitempty"`
+	Role         string `json:"role"` // "admin", "member", "viewer"
+	// Relationship describes how this member relates to the batch Sender.
+	// The framer uses this for tone selection.
+	// Values: "manager" (they report to Sender), "peer", "cross_team", "broadcast".
+	Relationship string `json:"relationship,omitempty"`
+}
+
+// NudgeContext carries relationship and delivery preferences for nudge
+// generation. The engine derives this from Batch.TeamMembers when framing
+// nudges and passes it to the framer for tone selection.
+type NudgeContext struct {
+	Sender       string `json:"sender"`             // Who is triggering the nudge
+	Relationship string `json:"relationship"`        // "manager", "peer", "cross_team", "broadcast"
+	Channel      string `json:"channel"`             // "slack_dm", "slack_channel", "email"
+	PriorNudges  int    `json:"prior_nudges"`        // Previous nudges sent for this commitment
+}
+
 // BriefItem is a summary item for daily/weekly digest.
 type BriefItem struct {
 	CommitmentID string     `json:"commitment_id"`
@@ -136,7 +161,8 @@ type ProcessOutput struct {
 type Batch struct {
 	Signals          []Signal     `json:"signals"`
 	KnownCommitments []Commitment `json:"known_commitments"` // Existing state to correlate against
-	TeamMembers      []string     `json:"team_members"`      // For owner validation
+	TeamMembers      []TeamMember `json:"team_members"`      // For owner resolution and nudge tone
+	Sender           string       `json:"sender,omitempty"`  // Who is running this batch (for nudge context)
 	Config           *BatchConfig `json:"config,omitempty"`  // Override global config for this batch
 }
 

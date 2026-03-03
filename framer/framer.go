@@ -23,8 +23,9 @@ import (
 // Framer drafts intervention nudges for at-risk commitments.
 type Framer interface {
 	// Frame generates one or more nudge drafts for the given commitment.
+	// nc carries relationship and delivery context used for tone selection.
 	// The nudges are returned for human approval — never sent automatically.
-	Frame(ctx context.Context, c *commitment.Commitment, risk commitment.RiskAssessment, timing commitment.TimingDecision) []commitment.Nudge
+	Frame(ctx context.Context, c *commitment.Commitment, risk commitment.RiskAssessment, timing commitment.TimingDecision, nc commitment.NudgeContext) []commitment.Nudge
 }
 
 // realFramer is the v0.2.0 implementation.
@@ -37,13 +38,18 @@ func New() Framer {
 
 // Frame selects the appropriate tone, renders a draft, injects citations, and
 // returns a single Nudge ready for human review.
-func (f *realFramer) Frame(_ context.Context, c *commitment.Commitment, risk commitment.RiskAssessment, td commitment.TimingDecision) []commitment.Nudge {
-	tone := selectTone(c, risk, td)
+func (f *realFramer) Frame(_ context.Context, c *commitment.Commitment, risk commitment.RiskAssessment, td commitment.TimingDecision, nc commitment.NudgeContext) []commitment.Nudge {
+	tone := selectTone(c, risk, td, nc)
 
 	tmpl, ok := templates[tone]
 	if !ok {
 		tone = "check_in"
 		tmpl = templates["check_in"]
+	}
+
+	channel := nc.Channel
+	if channel == "" {
+		channel = "slack_dm"
 	}
 
 	return []commitment.Nudge{{
@@ -53,7 +59,7 @@ func (f *realFramer) Frame(_ context.Context, c *commitment.Commitment, risk com
 		Rationale:    toneRationale(tone, risk),
 		Tone:         tone,
 		Recipient:    c.Owner,
-		Channel:      "slack_dm",
+		Channel:      channel,
 		Urgency:      td.Urgency,
 		Citations:    buildCitations(c, risk),
 		Status:       "drafted",
@@ -61,22 +67,46 @@ func (f *realFramer) Frame(_ context.Context, c *commitment.Commitment, risk com
 	}}
 }
 
-// selectTone picks the appropriate tone based on commitment type, risk level,
-// and timing urgency.
-func selectTone(c *commitment.Commitment, risk commitment.RiskAssessment, td commitment.TimingDecision) string {
+// selectTone picks the appropriate tone from the nudging-system tone table:
+//
+//	urgency=immediate          → escalation  (always, regardless of other factors)
+//	prior_nudges >= 2          → escalation
+//	relationship=broadcast     → update
+//	relationship=cross_team + dependency → dependency_alert
+//	type=dependency            → dependency_alert
+//	prior_nudges=1 + manager   → direct
+//	level=overdue or critical  → direct
+//	default                    → check_in (gentle)
+func selectTone(c *commitment.Commitment, risk commitment.RiskAssessment, td commitment.TimingDecision, nc commitment.NudgeContext) string {
 	// Immediate urgency always warrants stakeholder escalation.
 	if td.Urgency == "immediate" {
 		return "escalation"
 	}
-	// Dependency-type commitments get an informational cross-team alert.
+	// Repeated nudging without response → escalate to stakeholders.
+	if nc.PriorNudges >= 2 {
+		return "escalation"
+	}
+	// Broadcast channel → neutral status update.
+	if nc.Relationship == "broadcast" {
+		return "update"
+	}
+	// Cross-team sender + dependency type → informational alert.
+	if nc.Relationship == "cross_team" && c.Type == commitment.CommitmentDependency {
+		return "dependency_alert"
+	}
+	// Dependency type (any relationship) → informational alert.
 	if c.Type == commitment.CommitmentDependency {
 		return "dependency_alert"
+	}
+	// Second nudge from a manager → upgrade to direct.
+	if nc.PriorNudges == 1 && nc.Relationship == "manager" {
+		return "direct"
 	}
 	// Overdue or critical → direct follow-up.
 	if risk.Level == "overdue" || risk.Level == "critical" {
 		return "direct"
 	}
-	// Default: gentle check-in.
+	// Default: gentle check-in (first nudge, peer relationship, at_risk).
 	return "check_in"
 }
 

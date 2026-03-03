@@ -3,6 +3,7 @@ package commitment
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 )
 
@@ -34,7 +35,7 @@ type timerIface interface {
 
 // framerIface is the internal interface the engine needs from the framer package.
 type framerIface interface {
-	Frame(ctx context.Context, c *Commitment, risk RiskAssessment, timing TimingDecision) []Nudge
+	Frame(ctx context.Context, c *Commitment, risk RiskAssessment, timing TimingDecision, nc NudgeContext) []Nudge
 }
 
 // Engine orchestrates the full commitment-detection pipeline.
@@ -203,7 +204,8 @@ func (e *Engine) Process(ctx context.Context, batch Batch) (ProcessOutput, error
 		timing := e.timer.Decide(c, risk, nil)
 
 		if timing.ShouldSurface {
-			nudges := e.framer.Frame(ctx, c, risk, timing)
+			nc := deriveNudgeContext(c.Owner, batch)
+			nudges := e.framer.Frame(ctx, c, risk, timing, nc)
 			out.SuggestedNudges = append(out.SuggestedNudges, nudges...)
 		}
 
@@ -234,6 +236,27 @@ func (e *Engine) Process(ctx context.Context, batch Batch) (ProcessOutput, error
 	}
 
 	return out, nil
+}
+
+// deriveNudgeContext builds a NudgeContext for a commitment owner by looking
+// up the owner in batch.TeamMembers. Falls back to safe defaults when the
+// owner is not found or relationship is unset.
+func deriveNudgeContext(owner string, batch Batch) NudgeContext {
+	nc := NudgeContext{
+		Sender:       batch.Sender,
+		Relationship: "peer", // safe default
+		Channel:      "slack_dm",
+	}
+	ownerLower := strings.ToLower(owner)
+	for _, tm := range batch.TeamMembers {
+		if strings.ToLower(tm.Name) == ownerLower {
+			if tm.Relationship != "" {
+				nc.Relationship = tm.Relationship
+			}
+			break
+		}
+	}
+	return nc
 }
 
 // riskToPriority maps a risk level to a brief item priority.
