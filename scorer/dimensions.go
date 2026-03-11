@@ -103,11 +103,51 @@ func dependency(c *commitment.Commitment, known []commitment.Commitment) dimensi
 	}
 }
 
-// patternScore is always 0 in v0.1.0. Pattern analysis requires historical
-// commitment outcome data that does not exist yet.
-// This will be implemented in v0.3+.
+// pattern scores owner reliability from historical commitment outcomes.
+// Looks at completed vs missed commitments for the same owner.
+//
+//	< 40% completion rate: 20 points
+//	< 60% completion rate: 10 points
+//	≥ 60% completion rate:  0 points
 func pattern(_ *commitment.Commitment) dimensionResult {
-	return dimensionResult{}
+	return dimensionResult{} // no history available — use patternFromHistory when history is passed
+}
+
+// patternFromHistory computes a reliability score given the owner's past commitments.
+// Only commitments with status completed or cancelled (missed) are considered.
+func patternFromHistory(owner string, history []commitment.Commitment) dimensionResult {
+	if len(history) == 0 {
+		return dimensionResult{}
+	}
+
+	completed, missed := 0, 0
+	for _, c := range history {
+		if c.Owner != owner {
+			continue
+		}
+		switch c.Status {
+		case commitment.StatusCompleted:
+			completed++
+		case commitment.StatusCancelled:
+			missed++
+		}
+	}
+
+	total := completed + missed
+	if total < 3 {
+		// Not enough history to judge reliably.
+		return dimensionResult{}
+	}
+
+	rate := float64(completed) / float64(total)
+	switch {
+	case rate < 0.40:
+		return dimensionResult{20, fmt.Sprintf("Owner has low completion rate (%.0f%% of %d commitments)", rate*100, total)}
+	case rate < 0.60:
+		return dimensionResult{10, fmt.Sprintf("Owner completion rate below average (%.0f%%)", rate*100)}
+	default:
+		return dimensionResult{}
+	}
 }
 
 // conflict scores contradictory evidence signals.

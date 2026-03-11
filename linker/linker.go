@@ -36,21 +36,24 @@ func (l *linker) Link(_ context.Context, c *commitment.Commitment, signals []com
 	var evidence []commitment.Evidence
 
 	for _, sig := range signals {
-		// Skip the originating signal (exact same content as the commitment statement)
-		if sig.Content == c.Statement {
-			continue
-		}
-
-		// Score relevance
 		overlap := topicOverlap(c.Statement, sig.Content)
-		authorMatch := nameSimilarity(c.Owner, sig.Author)
 
-		// Must meet minimum relevance threshold
-		if overlap < minTopicOverlap && authorMatch < minNameSimilarity {
-			continue
+		// The originating signal: exact match or very high topic overlap (>0.5).
+		isOriginating := sig.Content == c.Statement || overlap >= 0.5
+
+		if !isOriginating {
+			// Non-originating signals must have meaningful topic relevance.
+			// Author match alone is not enough — it would link every message
+			// from the same person as evidence.
+			if overlap < minTopicOverlap {
+				continue
+			}
 		}
 
-		sentiment := classifySentiment(c, sig)
+		sentiment := "supports"
+		if !isOriginating {
+			sentiment = classifySentiment(c, sig)
+		}
 
 		ev := commitment.Evidence{
 			ID:           uuid.NewString(),
